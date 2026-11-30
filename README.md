@@ -12,13 +12,15 @@ rewrites.
 
 ## Quick start
 
+Requires Node **20.19+** (or 22.12+).
+
 ```bash
 npm install
 npm run dev      # http://localhost:5173/sam-blog/
 npm run build    # static output in dist/
 npm run preview
-npm run lint
-npm test
+npm run lint     # ESLint 9 flat config
+npm test         # node:test — pure helper unit tests
 ```
 
 ## New post workflow
@@ -76,7 +78,7 @@ npm test
 │   ├── main.jsx                   # React entry, imports Bootstrap CSS
 │   ├── App.jsx                    # HashRouter + routes (/, /about, /post/:slug)
 │   ├── content.js                 # Loads content/*.md via import.meta.glob
-│   ├── lib/posts.js               # Pure helpers: slugs, sorting, dates (unit tested)
+│   ├── lib/posts.js               # Pure helpers: slugs, sorting, dates (node:test)
 │   ├── components/                # Navbar, footer, post card
 │   └── pages/                     # Home, Post, About, NotFound
 ├── vite.config.js                 # base '/sam-blog/' + gray-matter Markdown plugin

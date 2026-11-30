@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
 import {
   formatDate,
   normalizeTags,
@@ -10,41 +11,41 @@ import {
 
 describe('slugFromPath', () => {
   it('strips the directory and .md extension', () => {
-    expect(slugFromPath('/content/hello-world.md')).toBe('hello-world')
-    expect(slugFromPath('content/how-this-blog-works.md')).toBe('how-this-blog-works')
+    assert.equal(slugFromPath('/content/hello-world.md'), 'hello-world')
+    assert.equal(slugFromPath('content/how-this-blog-works.md'), 'how-this-blog-works')
   })
 
   it('handles files without an extension', () => {
-    expect(slugFromPath('/content/plain')).toBe('plain')
+    assert.equal(slugFromPath('/content/plain'), 'plain')
   })
 })
 
 describe('normalizeTags', () => {
   it('keeps arrays clean', () => {
-    expect(normalizeTags([' meta ', 'workflow', ''])).toEqual(['meta', 'workflow'])
+    assert.deepEqual(normalizeTags([' meta ', 'workflow', '']), ['meta', 'workflow'])
   })
 
   it('splits comma separated strings', () => {
-    expect(normalizeTags('meta, workflow')).toEqual(['meta', 'workflow'])
+    assert.deepEqual(normalizeTags('meta, workflow'), ['meta', 'workflow'])
   })
 
   it('falls back to an empty array', () => {
-    expect(normalizeTags(undefined)).toEqual([])
-    expect(normalizeTags(null)).toEqual([])
+    assert.deepEqual(normalizeTags(undefined), [])
+    assert.deepEqual(normalizeTags(null), [])
   })
 })
 
 describe('toIsoDate', () => {
   it('normalises Date objects', () => {
-    expect(toIsoDate(new Date('2025-11-29T00:00:00Z'))).toBe('2025-11-29')
+    assert.equal(toIsoDate(new Date('2025-11-29T00:00:00Z')), '2025-11-29')
   })
 
   it('truncates timestamps', () => {
-    expect(toIsoDate('2025-11-29T13:45:00Z')).toBe('2025-11-29')
+    assert.equal(toIsoDate('2025-11-29T13:45:00Z'), '2025-11-29')
   })
 
   it('returns an empty string when missing', () => {
-    expect(toIsoDate(undefined)).toBe('')
+    assert.equal(toIsoDate(undefined), '')
   })
 })
 
@@ -55,7 +56,10 @@ describe('sortPosts', () => {
       { slug: 'c', title: 'C', date: '2025-11-29' },
       { slug: 'b', title: 'B', date: '2025-06-15' },
     ])
-    expect(sorted.map((post) => post.slug)).toEqual(['c', 'b', 'a'])
+    assert.deepEqual(
+      sorted.map((post) => post.slug),
+      ['c', 'b', 'a']
+    )
   })
 
   it('pushes undated posts to the end', () => {
@@ -63,7 +67,10 @@ describe('sortPosts', () => {
       { slug: 'undated', title: 'Undated', date: '' },
       { slug: 'dated', title: 'Dated', date: '2025-01-01' },
     ])
-    expect(sorted.map((post) => post.slug)).toEqual(['dated', 'undated'])
+    assert.deepEqual(
+      sorted.map((post) => post.slug),
+      ['dated', 'undated']
+    )
   })
 
   it('breaks ties by title and does not mutate the input', () => {
@@ -72,27 +79,33 @@ describe('sortPosts', () => {
       { slug: 'a', title: 'Alpha', date: '2025-01-01' },
     ]
     const sorted = sortPosts(input)
-    expect(sorted.map((post) => post.slug)).toEqual(['a', 'b'])
-    expect(input.map((post) => post.slug)).toEqual(['b', 'a'])
+    assert.deepEqual(
+      sorted.map((post) => post.slug),
+      ['a', 'b']
+    )
+    assert.deepEqual(
+      input.map((post) => post.slug),
+      ['b', 'a']
+    )
   })
 })
 
 describe('formatDate', () => {
   it('formats ISO dates in UTC', () => {
-    expect(formatDate('2025-11-29')).toBe('Nov 29, 2025')
+    assert.equal(formatDate('2025-11-29'), 'Nov 29, 2025')
   })
 
   it('returns an empty string for missing values', () => {
-    expect(formatDate('')).toBe('')
+    assert.equal(formatDate(''), '')
   })
 })
 
 describe('postPath', () => {
   it('builds the linkable hash route', () => {
-    expect(postPath('hello')).toBe('/post/hello')
+    assert.equal(postPath('hello'), '/post/hello')
   })
 
   it('encodes awkward slugs', () => {
-    expect(postPath('a b')).toBe('/post/a%20b')
+    assert.equal(postPath('a b'), '/post/a%20b')
   })
 })
