@@ -8,6 +8,30 @@
       content="Sam's markdown doc review blog — documents published for human review."
     />
     <title>Sam's Doc Review Blog</title>
+    <script>
+      // Apply the saved (or OS) theme before first paint so dark readers get no flash
+      // of light. Mirrors src/lib/theme.js — keep the two in sync.
+      ;(function () {
+        var stored = null
+        try {
+          stored = window.localStorage.getItem('theme')
+        } catch (error) {
+          stored = null
+        }
+        var theme
+        if (stored === 'light' || stored === 'dark') {
+          theme = stored
+        } else if (
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches
+        ) {
+          theme = 'dark'
+        } else {
+          theme = 'light'
+        }
+        document.documentElement.setAttribute('data-bs-theme', theme)
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

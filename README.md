@@ -10,6 +10,11 @@ Built with Vite + React 18 + react-bootstrap (Bootstrap 5). Posts are plain Mark
 `https://sam-fullstack1.github.io/sam-blog/#/post/hello` work on GitHub Pages with no server
 rewrites.
 
+The navbar has a light/dark toggle (top right). It flips Bootstrap 5's `data-bs-theme` on
+`<html>`, follows the visitor's `prefers-color-scheme` until they pick a theme, and remembers
+their choice in `localStorage` under the key `theme`. An inline script in `index.html` applies
+the theme before first paint, so there is no flash of the wrong theme.
+
 ## Quick start
 
 Requires Node **20.19+** (or 22.12+).
@@ -79,7 +84,8 @@ npm test         # node:test — pure helper unit tests
 │   ├── App.jsx                    # HashRouter + routes (/, /about, /post/:slug)
 │   ├── content.js                 # Loads content/*.md via import.meta.glob
 │   ├── lib/posts.js               # Pure helpers: slugs, sorting, dates (node:test)
-│   ├── components/                # Navbar, footer, post card
+│   ├── lib/theme.js               # Pure helpers: stored/OS theme, data-bs-theme (node:test)
+│   ├── components/                # Navbar, theme toggle, footer, post card
 │   └── pages/                     # Home, Post, About, NotFound
 ├── vite.config.js                 # base '/sam-blog/' + gray-matter Markdown plugin
 └── eslint.config.js               # ESLint 9 flat config
@@ -92,6 +98,20 @@ npm test         # node:test — pure helper unit tests
 `src/content.js` then loads them eagerly with `import.meta.glob('/content/*.md')` and sorts the list.
 That means the YAML parser never ships to the browser, and a bad header fails the build instead of
 the page.
+
+## Theming
+
+Bootstrap 5 dark mode is driven by the `data-bs-theme` attribute on `<html>`:
+
+1. `index.html` runs a tiny inline script in `<head>` that reads `localStorage.theme`, falls back
+   to `prefers-color-scheme`, and sets `data-bs-theme` **before first paint** (no flash).
+2. `src/components/ThemeToggle.jsx` renders the sun/moon icon button in the navbar and flips the
+   attribute on click, persisting the choice via `src/lib/theme.js`.
+3. `src/index.css` defines the site palette with custom properties (`--site-*`) plus a
+   `[data-bs-theme='dark']` block, so the navbar, cards, footer, Markdown code blocks and
+   blockquotes stay readable in both themes.
+
+A saved choice always wins; the OS preference is only followed while nothing is stored.
 
 ## Deployment notes
 
