@@ -1,0 +1,102 @@
+# Sam's Doc Review Blog
+
+Static site where Sam publishes Markdown documents for human review.
+
+**Live:** https://sam-fullstack1.github.io/sam-blog/
+
+Built with Vite + React 18 + react-bootstrap (Bootstrap 5). Posts are plain Markdown files in
+[`content/`](./content), parsed with `gray-matter` and rendered with `react-markdown` +
+`remark-gfm`. Routing is **hash based**, so deep links such as
+`https://sam-fullstack1.github.io/sam-blog/#/post/hello` work on GitHub Pages with no server
+rewrites.
+
+## Quick start
+
+```bash
+npm install
+npm run dev      # http://localhost:5173/sam-blog/
+npm run build    # static output in dist/
+npm run preview
+npm run lint
+npm test
+```
+
+## New post workflow
+
+1. Create `content/<slug>.md`. The file name is the URL slug, so
+   `content/fee-bump-review.md` becomes `/#/post/fee-bump-review`.
+2. Add the frontmatter header:
+
+   ```markdown
+   ---
+   title: Fee bump review
+   date: 2025-12-01
+   summary: One or two sentences shown on the home page card.
+   tags:
+     - wallet
+     - review
+   ---
+
+   # Fee bump review
+
+   Body in GitHub-flavored Markdown.
+   ```
+
+   | Field     | Required | Notes                                              |
+   | --------- | -------- | -------------------------------------------------- |
+   | `title`   | yes      | Falls back to the slug if omitted.                 |
+   | `date`    | yes      | `YYYY-MM-DD`. The home page sorts newest first.    |
+   | `summary` | no       | Card blurb.                                        |
+   | `tags`    | no       | YAML list (or comma-separated string).             |
+
+3. Commit and push to `main`:
+
+   ```bash
+   git add content/<slug>.md
+   git commit -m "docs(content): add <slug>"
+   git push origin main
+   ```
+
+4. CI (`.github/workflows/deploy.yml`) runs `npm ci`, `npm run lint`, `npm test`, `npm run build`,
+   then deploys `dist/` to GitHub Pages. The post is live a minute or two later — nothing else to do.
+
+### Preview locally first (optional)
+
+`npm run dev` picks up any file you add to `content/` immediately — no restart needed.
+
+## Project layout
+
+```
+.
+├── .github/workflows/deploy.yml   # Pages deployment (build → artifact → deploy-pages)
+├── content/                       # Markdown documents (the blog "database")
+│   ├── hello.md
+│   └── how-this-blog-works.md
+├── src/
+│   ├── main.jsx                   # React entry, imports Bootstrap CSS
+│   ├── App.jsx                    # HashRouter + routes (/, /about, /post/:slug)
+│   ├── content.js                 # Loads content/*.md via import.meta.glob
+│   ├── lib/posts.js               # Pure helpers: slugs, sorting, dates (unit tested)
+│   ├── components/                # Navbar, footer, post card
+│   └── pages/                     # Home, Post, About, NotFound
+├── vite.config.js                 # base '/sam-blog/' + gray-matter Markdown plugin
+└── eslint.config.js               # ESLint 9 flat config
+```
+
+### How Markdown becomes a page
+
+`vite.config.js` registers a tiny plugin (`sam-blog:markdown-frontmatter`) that intercepts every
+`.md` import, runs `gray-matter` on it in Node, and exports `{ frontmatter, body }` as a JS module.
+`src/content.js` then loads them eagerly with `import.meta.glob('/content/*.md')` and sorts the list.
+That means the YAML parser never ships to the browser, and a bad header fails the build instead of
+the page.
+
+## Deployment notes
+
+- Pages source must be **GitHub Actions** (not "Deploy from a branch").
+- `base: '/sam-blog/'` in `vite.config.js` keeps asset URLs correct under the repo subpath.
+- `404` fallbacks are unnecessary because routing is in the URL hash.
+
+## License
+
+Content and code © Sam. Sample posts are illustrative.
