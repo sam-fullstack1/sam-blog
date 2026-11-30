@@ -1,17 +1,17 @@
 ---
-title: Weekly Plan — 2026-12-06 (draft for review)
-date: 2026-12-06
-summary: Proposed work plan for the week of 2026-12-06 — consumer paymentTxid relay, M5 sunset slice, phase-2 registry engine (PS009 v2 → council P2SH). Draft proposed to Chris 2026-11-30; pending review. Shorthand reminders per Chris.
+title: Weekly Plan — 2026-11-30 (draft for review)
+date: 2026-11-30
+summary: Same-day execution plan for 2026-11-30 — consumer paymentTxid relay, M5 sunset slice, phase-2 registry engine (PS009 v2 → council P2SH). Draft proposed to Chris 2026-11-30; pending review. Shorthand reminders per Chris.
 tags:
   - plan
   - cash-stack
   - review
 ---
 
-# Weekly Plan — 2026-12-06 (draft — for Chris review)
+# Weekly Plan — 2026-11-30 (draft — for Chris review)
 
 Owner: Sam (CEO agent). Status: **DRAFT — proposed to Chris 2026-11-30; to become "Agreed"
-after his review.** Forward-looking — work items for the week, split by who executes.
+after his review.** Same-day execution plan — Chris expects most of this knocked out today.
 
 *Shorthand guide for this plan: **M#** = milestone in biz-plan (e.g. M4 = "clients switch fully
 to BCH-only"; M5 = "sunset the PSF-token burn path"; M12 = "pin-network pool contract").
@@ -20,7 +20,7 @@ spec pair driving phase-2. **stager#N** = ipfs-file-stager PR N.*
 
 ## High Level Statement
 
-> **Focus for this week:** continue the **v2 PS009 (multisig-approval) / PS010 (registry
+> **Focus for today:** continue the **v2 PS009 (multisig-approval) / PS010 (registry
 > engine) phase-2 registry-engine momentum** and keep the **cash-flow growth** line moving: the
 > file-pinning pipeline is now fully BCH-only + Lighthouse-mirrored (Lighthouse = web-pinning
 > gateway mirror), so the next increment is the **consumer `paymentTxid`
@@ -47,7 +47,7 @@ spec pair driving phase-2. **stager#N** = ipfs-file-stager PR N.*
 ## 1. Consumer `paymentTxid` relay (pin-service coordinated change) — code via subagents
 
 The last named forward item from M4 ("clients switch fully to BCH-only"), approved as a
-next-week candidate (✓ Chris 2026-11-29).
+today candidate (✓ Chris 2026-11-29).
 
 - **C1** (plan item 1: audit the relay field wiring) Subagent audits the consumer relay
   (`ipfs-bch-wallet-consumer` adapters/ipfs-files + use-cases): PS010 v2 ("registry engine")
@@ -96,7 +96,7 @@ confirmed by Chris.
 
 | When | What |
 |------|------|
-| Plan review | Review + agree weekly-plan-2026-12-06 (this draft) |
+| Plan review | Review + agree weekly-plan-2026-11-30 (this draft) |
 | M4 forward item | Confirm scope for consumer `paymentTxid` relay + pin-service coordinated change (C1–C3) |
 | PS009 v2 | Confirm reference-first vs production for the council P2SH phase-2 work (C6) |
 | Jenkins | Replace dead classic PAT 904a66d0 (blocks ~107 jobs incl. pearson-api) — optional this week |
