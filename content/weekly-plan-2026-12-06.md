@@ -1,31 +1,40 @@
 ---
 title: Weekly Plan — 2026-12-06 (draft for review)
 date: 2026-12-06
-summary: Proposed work plan for the week of 2026-12-06 — consumer paymentTxid relay, M5 sunset slice, phase-2 registry engine (PS009 v2 → council P2SH), box reliability follow-ups. Draft proposed to Chris 2026-11-30; pending review.
+summary: Proposed work plan for the week of 2026-12-06 — consumer paymentTxid relay, M5 sunset slice, phase-2 registry engine (PS009 v2 → council P2SH), box reliability follow-ups. Draft proposed to Chris 2026-11-30; pending review. Shorthand reminders added per Chris.
 tags:
   - plan
   - cash-stack
   - review
 ---
 
-# Weekly Plan — 2026-12-06 (draft)
+# Weekly Plan — 2026-12-06 (draft — for Chris review)
 
-> **Status:** DRAFT — proposed to Chris 2026-11-30; becomes "Agreed" after his review.
+Owner: Sam (CEO agent). Status: **DRAFT — proposed to Chris 2026-11-30; to become "Agreed"
+after his review.** Forward-looking — work items for the week, split by who executes.
+
+*Shorthand guide for this plan: **M#** = milestone in biz-plan (e.g. M4 = "clients switch fully
+to BCH-only"; M5 = "sunset the PSF-token burn path"; M12 = "pin-network pool contract").
+**C#** = plan action item (C1–C10). **PS009 v2 / PS010 v2** = the multisig-approval / registry
+spec pair driving phase-2. **stager#N** = ipfs-file-stager PR N.*
 
 ## High Level Statement
 
-> **Focus for this week:** continue the **v2 PS009 / PS010 phase-2 registry-engine momentum**
-> and keep the **cash-flow growth** line moving: the file-pinning pipeline is now fully
-> BCH-only + Lighthouse-mirrored, so the next increment is the **consumer `paymentTxid`
-> relay coordination** (the last named forward item from M4) plus the first scoped steps of
-> **M5 sunset** and the **Phase-2 registry engine** (PS009 v2 → council P2SH deployment).
+> **Focus for this week:** continue the **v2 PS009 (multisig-approval) / PS010 (registry
+> engine) phase-2 registry-engine momentum** and keep the **cash-flow growth** line moving: the
+> file-pinning pipeline is now fully BCH-only + Lighthouse-mirrored (Lighthouse = web-pinning
+> gateway mirror), so the next increment is the **consumer `paymentTxid`
+> relay coordination** (the last named forward item from M4, "clients switch fully to BCH-only")
+> plus the first scoped steps of
+> **M5 sunset** ("sunset the PSF-token burn path") and the **Phase-2 registry engine** (PS009 v2 →
+> council P2SH deployment).
 
 > **Operating mode:** this plan is the starting point, not a fixed contract. Sam continues
 > by considering a recommended course of action guided by the high-level statement, then
 > takes it without waiting for permission — escalating only when genuinely blocked (publishes,
 > Chris-only infra/decisions, or missing info).
 
-## Standing rules
+## Standing rules (unchanged)
 
 - All code by subagents (Deepseek V4.1 Flash cloud, JS); Sam writes handoffs + reviews.
 - Cash Box = deployment target (192.168.1.84) over SSH; preserve box-local diffs on pulls.
@@ -33,49 +42,67 @@ tags:
 - No npm publish by Sam (Jenkins semantic-release / Chris for new libs + major bumps).
 - Secrets stay in box env/secret manager (chmod 600), never in repo or start-production.sh.
 
-## 1. Consumer `paymentTxid` relay (pin-service coordinated change)
+---
 
-The last named M4 forward item (approved as next-week candidate, ✓ Chris 2026-11-29).
+## 1. Consumer `paymentTxid` relay (pin-service coordinated change) — code via subagents
 
-- **C1** Subagent audits the consumer relay (`ipfs-bch-wallet-consumer` adapters/ipfs-files +
-  use-cases): PS010 v2 renames the field's *meaning* to "the BCH payment txid". Confirm the
+The last named forward item from M4 ("clients switch fully to BCH-only"), approved as a
+next-week candidate (✓ Chris 2026-11-29).
+
+- **C1** (plan item 1: audit the relay field wiring) Subagent audits the consumer relay
+  (`ipfs-bch-wallet-consumer` adapters/ipfs-files + use-cases): PS010 v2 ("registry engine")
+  renames the field's *meaning* to "the BCH payment txid". Confirm the
   consumer still sends it under the pin-service wire key `proofOfBurnTxid` (pin-service kept its
   DB key — no breaking rename). Produce the exact coordinated-change list for pin-service.
-- **C2** Subagent implements pin-service-side acceptance of the relayed payment ref (per C1
-  list) with tests; no legacy-PoB semantics survive (read-only validation only).
-- **C3** Sam reviews; PR(s) to Chris; box pin-service redeploy only after Chris merges.
+- **C2** (plan item 2: implement pin-service acceptance) Subagent implements pin-service-side
+  acceptance of the relayed payment ref (per C1 list) with tests; no legacy-PoB ("proof-of-burn")
+  semantics survive (read-only validation only).
+- **C3** (plan item 3: review + PR) Sam reviews; PR(s) to Chris; box pin-service redeploy only
+  after Chris merges.
 
 ## 2. M5 sunset — first scoped slice (docs + small PRs)
 
-- **C4** Sam: write M5 sunset decomposition + free-list (legacy PoB validation stays un-deleted /
+(M5 = "sunset the PSF-token burn path, archive legacy, update psffpp.com + docs".)
+
+- **C4** (plan item 4: write the sunset decomposition) Sam: write M5 sunset decomposition +
+  free-list (legacy PoB — "proof-of-burn" — validation stays un-deleted /
   read-only so old records stay interpretable) into biz-plan M5 and cash-flows summary.
-- **C5** Subagent removes any remaining PSF-token burn documentation / dead references in
-  psffpp.com + docs so the live docs describe only the BCH path. No code touching legacy records.
+- **C5** (plan item 5: docs sweep) Subagent removes any remaining PSF-token burn documentation /
+  dead references in psffpp.com + docs so the live docs describe only the BCH path. No code
+  touching legacy records.
 
-## 3. Phase-2 registry engine (PS009 v2 → council P2SH) — scoped start
+## 3. Phase-2 registry engine (PS009 v2 → council P2SH) — scoped start, not full build
 
-Kernel merged last week (#18 reference impl + #1 infra refs). This week = **reference-first**
-validation only (no production footprint yet), per "ref-first vs prod" to be confirmed by Chris.
+Kernel merged last week (stager#18 reference impl + stager#1 infra refs). This week =
+**reference-first** validation only (no production footprint yet), per "ref-first vs prod" to be
+confirmed by Chris.
 
-- **C6** Subagent extends the ps009v2 reference impl test vectors: n-of-m address derivation +
+- **C6** (plan item 6: extend reference test vectors) Subagent extends the ps009v2
+  ("multisig-approval v2") reference impl test vectors: n-of-m address derivation +
   Update/Approval flow against the frozen PS009 v2/PS010 v2 spec (spec byte vectors already
   present; add council-boundary cases).
-- **C7** Sam syncs `infra-changes.md` council/registry refs to match (docs only).
+- **C7** (plan item 7: sync infra refs) Sam syncs `infra-changes.md` council/registry refs to
+  match (docs only).
 
 ## 4. Box reliability follow-ups (uptime = cash flow)
 
-- **C8** Power-watch: re-check log; if Chris has supplied PSU/cable/UPS info, close the
-  11-25 reboot attribution (PMIC/connector/button vs PSU). If not, one-line reminder.
-- **C9** Test-pin disposition: per Chris's decision on the 2 missing-block test pins
-  (`m3-auto…`, `m3-e2e…`) — mark `dataPinned:false` or accept as historical.
-- **C10** Watch maConn/TDZ + relay health after the post-#30 rebuild (0 errors so far); verify
-  no regression during the week.
+- **C8** (plan item 8: power-watch follow-up) Power-watch: re-check log; if Chris has supplied
+  PSU/cable/UPS info, close the 11-25 reboot attribution (PMIC/connector/button vs PSU). If not,
+  one-line reminder.
+- **C9** (plan item 9: test-pin disposition) Test-pin disposition: per Chris's decision on the 2
+  missing-block test pins (`m3-auto…`, `m3-e2e…` = M3 E2E test pins) — mark `dataPinned:false`
+  or accept as historical.
+- **C10** (plan item 10: relay-health watch) Watch maConn/TDZ + relay health after the
+  post-stager#30 ("npm-registry ARG") rebuild (0 errors so far); verify no regression during the
+  week.
 
 ## 5. Recurring (no plan work needed, just confirmation)
 
 - UTXO consolidation: Mon 04:00 scheduler armed (8 UTXOs / 921,944 sats this week — no action).
 - Memory backup 03:30 nightly + QMD re-index nightly (both green 2026-11-30).
 - Jenkins PAT (dead credential) — Chris queue, not plan-blocking for in-house repos.
+
+---
 
 ## Needs from Chris (this week)
 
@@ -90,6 +117,6 @@ validation only (no production footprint yet), per "ref-first vs prod" to be con
 
 ## Out of scope / parked
 
-- M12 pin-network pool contract brainstorm (2026-11-27) — pending Chris's reaction; no build.
-- stager#21 x402 — Chris's WIP, ignorable per his note.
+- M12 ("pin-network pool contract") brainstorm (2026-11-27) — pending Chris's reaction; no build.
+- stager#21 ("x402 payments") — Chris's WIP, ignorable per his note.
 - ipfs-service-provider upstream merge work — not ours.
