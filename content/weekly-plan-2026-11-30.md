@@ -1,7 +1,7 @@
 ---
 title: Weekly Plan — 2026-11-30 (draft for review)
 date: 2026-11-30
-summary: Same-day execution plan for 2026-11-30 — consumer paymentTxid relay (PRs open: pin-service#84, consumer#82), M5 sunset slice (MERGED: psffpp#23, psffpp.com#1), phase-2 registry engine (PS009 v2 → council P2SH). Shorthand reminders per Chris.
+summary: Same-day execution plan for 2026-11-30 — consumer paymentTxid relay (DONE, rolled), M5 sunset (DONE, merged), phase-2 registry engine (PS009 v2 → council P2SH), pin-service CLI + agent skill (C8, audit done). Shorthand reminders per Chris.
 tags:
   - plan
   - cash-stack
@@ -97,7 +97,23 @@ confirmed by Chris.
 - **C7** (plan item 7: sync infra refs) Sam syncs `infra-changes.md` council/registry refs to
   match (docs only).
 
-## 4. Recurring (no plan work needed, just confirmation)
+## 4. Pin-service CLI + agent skill (added per Chris 2026-11-30)
+
+> **Audit DONE** — something already exists, so we refresh, not build new:
+> 1. **file-stage-cli** (PSF, "Designed for AI agents") — CLI for staging/paying/pinning with
+>    ipfs-file-stager. Fork of file-pin-cli; stale (last commit 2026-04-23) and still named
+>    `file-pin-cli` in package.json.
+> 2. **file-pin-cli** (PSF) — CLI for ipfs-file-pin-service (last commit 2026-04-17).
+> 3. **awesome-bch-skills** (PSF) — the designated home for agent SKILL.md files (bch/SKILL.md,
+>    cauldron-swap/SKILL.md) — **no file-pinning SKILL.md exists yet**.
+> 4. ui-file-pin-service (GUI, not CLI); p2wdb-pinning-service (2022 legacy).
+> Proposal: refresh **file-stage-cli** to current PS010 v2 BCH-only flow + add
+> **file-pin/SKILL.md** to awesome-bch-skills. Awaiting Chris green light on approach (C8).
+- **C8** (plan item 8: refresh CLI + write skill) Subagent brings file-stage-cli to current
+  BCH-only flow (name fix, PS010 v2 payment path) and writes SKILL.md in awesome-bch-skills;
+  Sam reviews.
+
+## 5. Recurring (no plan work needed, just confirmation)
 
 - UTXO consolidation: Mon 04:00 scheduler armed (8 UTXOs / 921,944 sats this week — no action).
 - Memory backup 03:30 nightly + QMD re-index nightly (both green 2026-11-30).
