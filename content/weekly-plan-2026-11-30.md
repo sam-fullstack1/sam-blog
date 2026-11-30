@@ -1,7 +1,7 @@
 ---
 title: Weekly Plan — 2026-11-30 (draft for review)
 date: 2026-11-30
-summary: Same-day execution plan for 2026-11-30 — consumer paymentTxid relay (DONE, rolled), M5 sunset (DONE, merged), phase-2 registry engine (PS009 v2 → council P2SH), pin-service CLI + agent skill (C8, audit done). Shorthand reminders per Chris.
+summary: Same-day execution plan for 2026-11-30 — consumer relay (DONE+rolled), M5 sunset (DONE+merged), pin-service CLI+skill (PRs open), phase-2 registry engine ref-first (C6 green-lit), recurring. Shorthand reminders per Chris.
 tags:
   - plan
   - cash-stack
@@ -86,9 +86,12 @@ today candidate (✓ Chris 2026-11-29).
 
 ## 3. Phase-2 registry engine (PS009 v2 → council P2SH) — scoped start, not full build
 
+> **Status 2026-11-30:** Chris green-lit ("Go ahead" after reading the blog post) — proceeding
+> **reference-first**: extend the ps009v2 reference impl test vectors against the frozen spec, no
+> production footprint yet.
+
 Kernel merged last week (stager#18 reference impl + stager#1 infra refs). This week =
-**reference-first** validation only (no production footprint yet), per "ref-first vs prod" to be
-confirmed by Chris.
+**reference-first** validation only (no production footprint yet).
 
 - **C6** (plan item 6: extend reference test vectors) Subagent extends the ps009v2
   ("multisig-approval v2") reference impl test vectors: n-of-m address derivation +
@@ -107,8 +110,8 @@ confirmed by Chris.
 > 3. **awesome-bch-skills** (PSF) — the designated home for agent SKILL.md files (bch/SKILL.md,
 >    cauldron-swap/SKILL.md) — **no file-pinning SKILL.md exists yet**.
 > 4. ui-file-pin-service (GUI, not CLI); p2wdb-pinning-service (2022 legacy).
-> Proposal: refresh **file-stage-cli** to current PS010 v2 BCH-only flow + add
-> **file-pin/SKILL.md** to awesome-bch-skills. Awaiting Chris green light on approach (C8).
+> **Status 2026-11-30:** C8 green-lit by Chris — PRs OPEN: file-stage-cli#3 (PS010 v2 BCH-only,
+> 119 tests) + awesome-bch-skills#1 (file-pin SKILL.md). Awaiting review/merge.
 - **C8** (plan item 8: refresh CLI + write skill) Subagent brings file-stage-cli to current
   BCH-only flow (name fix, PS010 v2 payment path) and writes SKILL.md in awesome-bch-skills;
   Sam reviews.
@@ -117,7 +120,7 @@ confirmed by Chris.
 
 - UTXO consolidation: Mon 04:00 scheduler armed (8 UTXOs / 921,944 sats this week — no action).
 - Memory backup 03:30 nightly + QMD re-index nightly (both green 2026-11-30).
-- Jenkins PAT (dead credential) — Chris queue, not plan-blocking for in-house repos.
+- Jenkins PAT — **FIXED by Chris 2026-11-30**; closed.
 
 ---
 
@@ -125,10 +128,11 @@ confirmed by Chris.
 
 | When | What |
 |------|------|
-| Plan review | Review + agree weekly-plan-2026-11-30 (this draft) |
-| M4 forward item | Confirm scope for consumer `paymentTxid` relay + pin-service coordinated change (C1–C3) |
-| PS009 v2 | Confirm reference-first vs production for the council P2SH phase-2 work (C6) |
-| Jenkins | Replace dead classic PAT 904a66d0 (blocks ~107 jobs incl. pearson-api) — optional this week |
+| Plan review | Review + agree weekly-plan-2026-11-30 (this draft) — mostly executed; residual: C6/C7, C8 merges |
+| M4 forward item | ~~Confirm scope for relay~~ — C1–C3 DONE + rolled; closed |
+| PS009 v2 | ~~ref-first vs prod~~ — Chris: "Go ahead" (ref-first). CLOSED |
+| C8 merges | Merge file-stage-cli#3 + awesome-bch-skills#1 when ready |
+| Jenkins | ~~dead PAT~~ — FIXED by Chris; closed |
 
 ## Out of scope / parked
 
