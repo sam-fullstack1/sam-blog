@@ -1,7 +1,7 @@
 ---
 title: Weekly Plan — 2026-11-30 (draft for review)
 date: 2026-11-30
-summary: Same-day execution plan for 2026-11-30 — consumer paymentTxid relay, M5 sunset slice, phase-2 registry engine (PS009 v2 → council P2SH). C1 audit + C5 sweep in flight (PRs open). Shorthand reminders per Chris.
+summary: Same-day execution plan for 2026-11-30 — consumer paymentTxid relay (PRs open: pin-service#84, consumer#82), M5 sunset slice (MERGED: psffpp#23, psffpp.com#1), phase-2 registry engine (PS009 v2 → council P2SH). Shorthand reminders per Chris.
 tags:
   - plan
   - cash-stack
@@ -51,8 +51,9 @@ spec pair driving phase-2. **stager#N** = ipfs-file-stager PR N.*
 > **Status 2026-11-30:** C1 audit DONE (read-only). Finding: no rename needed — wire key
 > `proofOfBurnTxid` stays (PS010 §5.2). Real issues found: (P-1) pin-service JSON-RPC reports
 > rejections as `success:true`; (P-2) no binding between relayed payment txid and claim TX;
-> (C-2) consumer discards the verdict. Coordinated change list in hand — awaiting Chris green
-> light to implement (C1–C3).
+> (C-2) consumer discards the verdict. **Green-lit by Chris 2026-11-30 — both PRs OPEN for
+> review/merge:** pin-service#84 (P-1/P-2/P-4/P-6a/P-5, 616 tests) + consumer#82
+> (C-2/C-3/C-6, 587 tests). Merged: docs PRs below.
 
 The last named forward item from M4 ("clients switch fully to BCH-only"), approved as a
 today candidate (✓ Chris 2026-11-29).
@@ -70,9 +71,9 @@ today candidate (✓ Chris 2026-11-29).
 
 ## 2. M5 sunset — first scoped slice (docs + small PRs)
 
-> **Status 2026-11-30:** C5 docs sweep DONE — 2 PRs open: psffpp#23 (README BCH-only) +
-> psffpp.com#1 (site docs). Docs-only, build/lint green. Awaiting Chris review/merge.
-> C4 decomposition already committed (biz-plan M5, 4717a26).
+> **Status 2026-11-30:** C5 docs sweep DONE + MERGED — psffpp#23 (README BCH-only, merged
+> `8aa208b`) + psffpp.com#1 (site docs, merged) both confirmed by Chris. C4 decomposition
+> already committed (biz-plan M5, 4717a26). C5 CLOSED.
 
 (M5 = "sunset the PSF-token burn path, archive legacy, update psffpp.com + docs".)
 
