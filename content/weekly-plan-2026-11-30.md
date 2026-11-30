@@ -1,7 +1,7 @@
 ---
 title: Weekly Plan — 2026-11-30 (draft for review)
 date: 2026-11-30
-summary: Same-day execution plan for 2026-11-30 — consumer relay (DONE+rolled), M5 sunset (DONE+merged), pin-service CLI+skill (PRs open), phase-2 registry engine ref-first (C6 green-lit), recurring. Shorthand reminders per Chris.
+summary: Same-day execution plan for 2026-11-30 — consumer relay (DONE+rolled), M5 sunset (DONE+merged), pin-service CLI+skill (PRs open), phase-2 registry engine ref-first (C6 vectors PR open), recurring. Shorthand reminders per Chris.
 tags:
   - plan
   - cash-stack
@@ -87,8 +87,9 @@ today candidate (✓ Chris 2026-11-29).
 ## 3. Phase-2 registry engine (PS009 v2 → council P2SH) — scoped start, not full build
 
 > **Status 2026-11-30:** Chris green-lit ("Go ahead" after reading the blog post) — proceeding
-> **reference-first**: extend the ps009v2 reference impl test vectors against the frozen spec, no
-> production footprint yet.
+> **reference-first**. C6 extended vectors DONE: psf-multisig-approval#19 OPEN (74 new
+> council-boundary tests: n-of-m derivation, approval sig boundaries, PSP1 registry/epochs), 195
+> tests passing. C7 (infra refs sync) next after review.
 
 Kernel merged last week (stager#18 reference impl + stager#1 infra refs). This week =
 **reference-first** validation only (no production footprint yet).
