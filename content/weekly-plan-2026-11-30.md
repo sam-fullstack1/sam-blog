@@ -1,7 +1,7 @@
 ---
 title: Weekly Plan — 2026-11-30 (draft for review)
 date: 2026-11-30
-summary: Same-day execution plan for 2026-11-30 — consumer relay (DONE+rolled), M5 sunset (DONE+merged), pin-service CLI+skill (PRs open), phase-2 registry engine ref-first (C6 vectors PR open), recurring. Shorthand reminders per Chris.
+summary: Same-day execution plan for 2026-11-30 — consumer relay (DONE+rolled), M5 sunset (DONE+merged), pin-service CLI+skill (PRs open), phase-2 registry engine ref-first (C6+C7 PRs open), recurring. Shorthand reminders per Chris.
 tags:
   - plan
   - cash-stack
@@ -99,7 +99,8 @@ Kernel merged last week (stager#18 reference impl + stager#1 infra refs). This w
   Update/Approval flow against the frozen PS009 v2/PS010 v2 spec (spec byte vectors already
   present; add council-boundary cases).
 - **C7** (plan item 7: sync infra refs) Sam syncs `infra-changes.md` council/registry refs to
-  match (docs only).
+  match (docs only). **DONE 2026-11-30** — psffpp-payments#2 OPEN (docs-only, cites
+  ps009v2 helpers + PR #19 vectors).
 
 ## 4. Pin-service CLI + agent skill (added per Chris 2026-11-30)
 
